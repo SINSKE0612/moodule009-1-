@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conceptual Database Diagram - Retail Order Management System</title>
+  <style>
+    body { font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; margin: 24px; }
+    h1, h2 { margin: 0.6em 0 0.3em; }
+    .subtitle { margin: 0 0 1.2em; color: #444; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
+    th, td { border: 1px solid #ccc; padding: 10px; vertical-align: top; }
+    th { background: #f5f5f5; text-align: left; }
+    .note { margin-top: 20px; }
+    ul { margin-top: 8px; }
+  </style>
+</head>
+
+<body>
+  <h1>Conceptual Database Diagram</h1>
+  <p class="subtitle">Retail Order Management System（coffee shop）</p>
+
+  <h2>Table 1: Customers</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Field Name</th>
+        <th>Description</th>
+        <th>Key</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CustomerID</td>
+        <td>Unique identifier for each customer</td>
+        <td>PK</td>
+      </tr>
+      <tr>
+        <td>Name</td>
+        <td>Customer name</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Phone</td>
+        <td>Contact phone number</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Email</td>
+        <td>Email address</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Table 2: Employees</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Field Name</th>
+        <th>Description</th>
+        <th>Key</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>EmployeeID</td>
+        <td>Unique identifier for each employee</td>
+        <td>PK</td>
+      </tr>
+      <tr>
+        <td>Name</td>
+        <td>Employee name</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Position</td>
+        <td>Job title or role</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Phone</td>
+        <td>Contact phone number</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Table 3: Products</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Field Name</th>
+        <th>Description</th>
+        <th>Key</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>ProductID</td>
+        <td>Unique identifier for each product</td>
+        <td>PK</td>
+      </tr>
+      <tr>
+        <td>ProductName</td>
+        <td>Name of the product</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Price</td>
+        <td>Unit price</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Category</td>
+        <td>Product category</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Table 4: Orders</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Field Name</th>
+        <th>Description</th>
+        <th>Key</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>OrderID</td>
+        <td>Unique identifier for each order</td>
+        <td>PK</td>
+      </tr>
+      <tr>
+        <td>CustomerID</td>
+        <td>Customer who placed the order</td>
+        <td>FK → Customers.CustomerID</td>
+      </tr>
+      <tr>
+        <td>EmployeeID</td>
+        <td>Employee who handled the order</td>
+        <td>FK → Employees.EmployeeID</td>
+      </tr>
+      <tr>
+        <td>ProductID</td>
+        <td>Product included in the order</td>
+        <td>FK → Products.ProductID</td>
+      </tr>
+      <tr>
+        <td>OrderDate</td>
+        <td>Date the order was placed</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Quantity</td>
+        <td>Number of items ordered</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>TotalPrice</td>
+        <td>Total cost of the order</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Relationships Summary</h2>
+  <ul>
+    <li>One Customer can place multiple Orders</li>
+    <li>One Employee can handle multiple Orders</li>
+    <li>One Product can appear in multiple Orders</li>
+    <li>Relationships are established using foreign keys to avoid data duplication</li>
+  </ul>
+
+  <p class="note">
+    This conceptual database diagram represents a coffee shop management system. It organizes operational data into four interrelated tables: Customers, Employees, Products, and Orders. Each table is defined by a unique primary key, while relationships between entities are established through foreign key references. The Orders table functions as the central structure, linking customer purchases, staff involvement, and menu items while ensuring data consistency and avoiding redundancy.
+  </p>
+</body>
+</html>
